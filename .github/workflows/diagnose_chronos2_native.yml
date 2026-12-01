@@ -16,7 +16,6 @@ jobs:
       PYTHONFAULTHANDLER: "1"
       PYTHONUNBUFFERED: "1"
       PYTHONIOENCODING: utf-8
-      HF_HOME: ${{ runner.temp }}/chronos2-native-cache
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -32,6 +31,8 @@ jobs:
       - name: Show installed dependencies
         run: uv pip list
       - name: Reproduce download and both inference precisions
+        env:
+          HF_HOME: ${{ runner.temp }}/chronos2-native-cache
         run: python -u .github/scripts/diagnose_chronos2_native.py
       - name: Retain native traces and outcomes
         if: always()
